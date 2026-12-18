@@ -1,4 +1,3 @@
-loadstring([[
 local player = game.Players.LocalPlayer
 local char = player.Character or player.CharacterAdded:Wait()
 local humanoid = char:WaitForChild("Humanoid")
@@ -116,5 +115,4 @@ godBtn.MouseButton1Click:Connect(function()
     godBtn.Text = "GOD ON"
 end)
 
-print("main loaded nigga ✌️")
-]])()
+print("main loaded nigga ✌️"
