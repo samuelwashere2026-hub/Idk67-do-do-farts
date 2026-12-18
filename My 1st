@@ -1,0 +1,120 @@
+loadstring([[
+local player = game.Players.LocalPlayer
+local char = player.Character or player.CharacterAdded:Wait()
+local humanoid = char:WaitForChild("Humanoid")
+local root = char:WaitForChild("HumanoidRootPart")
+
+-- main gui
+local gui = Instance.new("ScreenGui")
+gui.Name = "HillClimbHacks"
+gui.Parent = player:WaitForChild("PlayerGui")
+gui.ResetOnSpawn = false
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 220, 0, 320)
+frame.Position = UDim2.new(0, 15, 0.4, 0)
+frame.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+frame.BorderSizePixel = 0
+frame.Parent = gui
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 35)
+title.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+title.Text = "HILL CLIMB 😭"
+title.TextColor3 = Color3.new(1,1,1)
+title.Font = Enum.Font.GothamBold
+title.TextSize = 16
+title.Parent = frame
+
+local function btn(name, y)
+    local b = Instance.new("TextButton")
+    b.Size = UDim2.new(0.9, 0, 0, 35)
+    b.Position = UDim2.new(0.05, 0, 0, y)
+    b.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+    b.Text = name
+    b.TextColor3 = Color3.new(1,1,1)
+    b.Font = Enum.Font.Gotham
+    b.TextSize = 14
+    b.Parent = frame
+    return b
+end
+
+local flyBtn = btn("FLY", 45)
+local autoBtn = btn("AUTO DRIVE", 85)
+local speedBtn = btn("SPEED x10", 125)
+local gripBtn = btn("MAX GRIP", 165)
+local maxBtn = btn("MAX ALL SPECS", 205)
+local godBtn = btn("GODMODE", 245)
+
+-- fly
+local flying = false
+local bv = Instance.new("BodyVelocity")
+bv.MaxForce = Vector3.new(9e9,9e9,9e9)
+local bg = Instance.new("BodyGyro")
+bg.MaxTorque = Vector3.new(9e9,9e9,9e9)
+
+flyBtn.MouseButton1Click:Connect(function()
+    flying = not flying
+    flyBtn.Text = flying and "FLY ON" or "FLY"
+    if flying then
+        bv.Parent = root
+        bg.Parent = root
+    else
+        bv.Parent = nil
+        bg.Parent = nil
+    end
+end)
+
+game:GetService("RunService").Heartbeat:Connect(function()
+    if flying then
+        local cam = workspace.CurrentCamera
+        bv.Velocity = cam.CFrame.LookVector * 150
+        bg.CFrame = cam.CFrame
+    end
+end)
+
+-- auto
+local auto = false
+autoBtn.MouseButton1Click:Connect(function()
+    auto = not auto
+    autoBtn.Text = auto and "AUTO ON" or "AUTO DRIVE"
+    humanoid:Move(auto and Vector3.new(0,0,-1) or Vector3.new(0,0,0), true)
+end)
+
+-- speed
+speedBtn.MouseButton1Click:Connect(function()
+    humanoid.WalkSpeed = 100
+    speedBtn.Text = "SPEED ON 😭"
+end)
+
+-- grip + max specs
+local function maxShit()
+    for _, v in pairs(workspace:GetDescendants()) do
+        if v:IsA("NumberValue") or v:IsA("IntValue") then
+            local n = v.Name:lower()
+            if n:find("speed") or n:find("power") or n:find("torque") or n:find("grip") or n:find("accel") or n:find("engine") then
+                v.Value = 999999
+            end
+        end
+    end
+end
+
+gripBtn.MouseButton1Click:Connect(function()
+    maxShit()
+    gripBtn.Text = "GRIP MAXED"
+end)
+
+maxBtn.MouseButton1Click:Connect(function()
+    maxShit()
+    maxBtn.Text = "ALL MAXED 😭"
+end)
+
+-- godmode
+godBtn.MouseButton1Click:Connect(function()
+    humanoid.MaxHealth = math.huge
+    humanoid.Health = math.huge
+    godBtn.Text = "GOD ON"
+end)
+
+print("main loaded nigga ✌️")
+]])()
